@@ -1,20 +1,23 @@
-# db_connector.py — Establishing a secure ODBC connection from Python to SQL Server
-
-import os
-import pyodbc
+﻿import os
 from dotenv import load_dotenv
+
+try:
+    import pyodbc
+except ImportError:
+    pyodbc = None
 
 load_dotenv()
 
 
 def get_sql_connection():
     """Builds a Windows-authenticated ODBC connection to local SQL Server."""
+    if pyodbc is None:
+        raise RuntimeError("pyodbc is not installed in this environment (Cloud Demo Mode).")
+
     driver = os.getenv("ODBC_DRIVER", "ODBC Driver 18 for SQL Server")
     server = os.getenv("SQL_SERVER", "localhost")
     database = os.getenv("SQL_DATABASE", "master")
 
-    # Trusted_Connection=yes uses your Windows login (no hardcoded SQL password needed)
-    # TrustServerCertificate=yes prevents SSL self-signed cert errors on local dev laptops
     conn_str = (
         f"DRIVER={{{driver}}};"
         f"SERVER={server};"
@@ -34,8 +37,7 @@ def test_connection():
             row = cursor.fetchone()
             print(f"Connected successfully! Server: {row.server_name} | Database: {row.current_db}")
             return True
-
-    except pyodbc.Error as err:
+    except Exception as err:
         print(f"SQL Server connection failed: {err}")
         return False
 
