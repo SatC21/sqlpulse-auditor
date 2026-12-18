@@ -22,6 +22,7 @@ GROUP BY d.name, d.recovery_model_desc, d.state_desc
 ORDER BY d.name;
 """
 
+
 def fetch_live_databases():
     """Queries SQL Server DMVs and returns a list of database dictionaries."""
     databases = []
@@ -41,6 +42,7 @@ def fetch_live_databases():
 
     return databases
 
+
 def main():
     print("=== SQLPulse Live SQL Server DMV Audit ===\n")
     live_dbs = fetch_live_databases()
@@ -54,6 +56,7 @@ def main():
 
     csv_path = export_to_csv(results)
     print(f"\nLive CSV Audit Exported: {csv_path}")
+
 
 if __name__ == "__main__":
     main()

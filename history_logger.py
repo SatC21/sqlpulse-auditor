@@ -29,6 +29,7 @@ VALUES
     (@@SERVERNAME, ?, ?, ?, ?, ?, ?);
 """
 
+
 def save_audit_to_sql(results):
     """Creates the history table if needed and inserts each audit verdict safely."""
     with get_sql_connection() as conn:
@@ -49,6 +50,7 @@ def save_audit_to_sql(results):
 
         conn.commit()  # Commits the transaction permanently to SQL Server
     print(f"Successfully inserted {len(results)} audit row(s) into dbo.SQLPulseAuditHistory.")
+
 
 def read_history_with_pandas():
     """Reads recent audit history into a pandas DataFrame for summary reporting."""
@@ -72,12 +74,14 @@ def read_history_with_pandas():
     print("\n=== Status Breakdown Count ===")
     print(df["Status"].value_counts().to_string())
 
+
 def main():
     live_dbs = fetch_live_databases()
     results = [safe_evaluate_database(db) for db in live_dbs]
 
     save_audit_to_sql(results)
     read_history_with_pandas()
+
 
 if __name__ == "__main__":
     main()

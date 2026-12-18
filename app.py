@@ -16,6 +16,7 @@ DEMO_DATABASES = [
     {"name": "ReportingDB", "recovery_model": "FULL", "size_mb": 2048, "hours_since_backup": 18, "is_online": True},
 ]
 
+
 def load_databases():
     """Tries live SQL Server first; falls back automatically to Demo Data if unreachable."""
     try:
@@ -23,6 +24,7 @@ def load_databases():
         return dbs, "🟢 Live SQL Server Connected"
     except Exception:
         return DEMO_DATABASES, "🟡 Cloud / Offline Demo Mode (SQL Server unreachable)"
+
 
 def main():
     st.title("🛡️ SQLPulse — SQL Server Health & Backup Auditor")
@@ -78,6 +80,7 @@ def main():
     st.subheader("📊 Database Size Footprint (MB)")
     chart_df = filtered_df.set_index("name")[["size_mb"]]
     st.bar_chart(chart_df)
+
 
 if __name__ == "__main__":
     main()

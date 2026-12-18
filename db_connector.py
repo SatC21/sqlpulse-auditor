@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
 def get_sql_connection():
     """Builds a Windows-authenticated ODBC connection to local SQL Server."""
     driver = os.getenv("ODBC_DRIVER", "ODBC Driver 18 for SQL Server")
@@ -23,6 +24,7 @@ def get_sql_connection():
     )
     return pyodbc.connect(conn_str, timeout=5)
 
+
 def test_connection():
     """Runs a lightweight handshake query to verify SQL Server connectivity."""
     try:
@@ -36,6 +38,7 @@ def test_connection():
     except pyodbc.Error as err:
         print(f"SQL Server connection failed: {err}")
         return False
+
 
 if __name__ == "__main__":
     test_connection()

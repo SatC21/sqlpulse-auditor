@@ -8,6 +8,7 @@ from auditor_basics import run_audit
 # 1. Load key-value pairs from the local .env file into Windows environment variables
 load_dotenv()
 
+
 def send_critical_alert(critical_dbs):
     """Sends a JSON alert payload to the configured REST API / Webhook URL."""
     webhook_url = os.getenv("ALERT_WEBHOOK_URL")
@@ -39,6 +40,7 @@ def send_critical_alert(critical_dbs):
         print(f"Network/API error while sending alert: {err}")
         return False
 
+
 def main():
     sla_hours = int(os.getenv("SLA_HOURS", "24"))
 
@@ -56,6 +58,7 @@ def main():
     print(f"Found {len(critical_only)} CRITICAL database(s) on {os.getenv('SERVER_NAME')}.")
 
     send_critical_alert(critical_only)
+
 
 if __name__ == "__main__":
     main()

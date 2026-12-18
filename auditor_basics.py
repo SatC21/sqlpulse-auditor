@@ -35,7 +35,6 @@ def evaluate_database(db, sla_hours=24, warn_hours=12):
     }
 
 
-
 def run_audit(databases, sla_hours=24, warn_hours=12):
     """Loops through a list of databases, evaluates each one, and returns all results."""
     results = []
