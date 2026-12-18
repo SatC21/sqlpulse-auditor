@@ -23,7 +23,7 @@ def export_to_csv(results, folder="reports"):
     # 'with open(...)' opens the file safely and auto-closes it when finished
     with open(filepath, mode="w", newline="", encoding="utf-8") as csv_file:
         writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
-        writer.writeheader()      # Writes column names on row 1
+        writer.writeheader()  # Writes column names on row 1
         writer.writerows(results)  # Writes all database dictionaries as rows
 
     return filepath
@@ -53,7 +53,13 @@ def main():
         {"name": "master", "recovery_model": "SIMPLE", "size_mb": 64, "hours_since_backup": 4, "is_online": True},
         {"name": "SalesDB", "recovery_model": "FULL", "size_mb": 4096, "hours_since_backup": 26, "is_online": True},
         {"name": "FinanceDB", "recovery_model": "FULL", "size_mb": 8192, "hours_since_backup": 2, "is_online": True},
-        {"name": "LegacyArchive", "recovery_model": "SIMPLE", "size_mb": 1200, "hours_since_backup": 96, "is_online": False},
+        {
+            "name": "LegacyArchive",
+            "recovery_model": "SIMPLE",
+            "size_mb": 1200,
+            "hours_since_backup": 96,
+            "is_online": False,
+        },
         {"name": "ReportingDB", "recovery_model": "FULL", "size_mb": 2048, "hours_since_backup": 18, "is_online": True},
     ]
 

@@ -22,7 +22,8 @@ def test_offline_database_is_critical():
         "recovery_model": "SIMPLE",
         "size_mb": 1200,
         "hours_since_backup": 1,
-        "is_online": False}
+        "is_online": False,
+    }
     result = evaluate_database(db)
     assert result["status"] == "CRITICAL"
     assert "OFFLINE" in result["reason"]

@@ -32,13 +32,15 @@ def fetch_live_databases():
         cursor.execute(DMV_QUERY)
 
         for row in cursor.fetchall():
-            databases.append({
-                "name": row.db_name,
-                "recovery_model": row.recovery_model,
-                "size_mb": row.size_mb or 0,
-                "hours_since_backup": row.hours_since_backup,  # None if never backed up!
-                "is_online": bool(row.is_online),
-            })
+            databases.append(
+                {
+                    "name": row.db_name,
+                    "recovery_model": row.recovery_model,
+                    "size_mb": row.size_mb or 0,
+                    "hours_since_backup": row.hours_since_backup,  # None if never backed up!
+                    "is_online": bool(row.is_online),
+                }
+            )
 
     return databases
 

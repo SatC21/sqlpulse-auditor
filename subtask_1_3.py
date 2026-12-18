@@ -1,12 +1,19 @@
 # subtask_1_3.py — Automating Backup SLA Alerts with for loops & if/elif/else
 
+
 def main():
     # Our 5-database inventory from Sub-Task 1.2
     databases = [
         {"name": "master", "recovery_model": "SIMPLE", "size_mb": 64, "hours_since_backup": 4, "is_online": True},
         {"name": "SalesDB", "recovery_model": "FULL", "size_mb": 4096, "hours_since_backup": 26, "is_online": True},
         {"name": "FinanceDB", "recovery_model": "FULL", "size_mb": 8192, "hours_since_backup": 2, "is_online": True},
-        {"name": "LegacyArchive", "recovery_model": "SIMPLE", "size_mb": 1200, "hours_since_backup": 96, "is_online": False},
+        {
+            "name": "LegacyArchive",
+            "recovery_model": "SIMPLE",
+            "size_mb": 1200,
+            "hours_since_backup": 96,
+            "is_online": False,
+        },
         {"name": "ReportingDB", "recovery_model": "FULL", "size_mb": 2048, "hours_since_backup": 18, "is_online": True},
     ]
 
