@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 reports/
 .pytest_cache/
+
+build/
+dist/
+*.spec
